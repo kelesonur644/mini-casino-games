@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101812">
+    <meta name="description" content="Slot, blackjack, rulet ve poker içeren sanal jetonlu mini oyunlar.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318231b'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='48' fill='%23e6c779'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+    <title>Şans Kulübü — Mini Oyunlar</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Şans Kulübü ana sayfa">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>ŞANS KULÜBÜ<small>OYUN SALONU</small></span>
+      </a>
+      <div class="wallet" aria-live="polite">
+        <span class="wallet-label">SANAL BAKİYE</span>
+        <strong><span aria-hidden="true">◈</span> <span id="balance">1.000</span></strong>
+        <span class="wallet-unit">JETON</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow"><span class="status-dot"></span> MASALAR AÇIK</p>
+        <h1>Şansını <span>dene.</span></h1>
+        <p class="intro-copy">Dört klasik oyun, tek salon. Bir masa seç ve oyuna başla.</p>
+      </section>
+
+      <nav class="game-nav" aria-label="Oyun seçimi">
+        <button class="nav-button active" data-game="slots" aria-selected="true"><span>🎰</span> Slot</button>
+        <button class="nav-button" data-game="blackjack" aria-selected="false"><span>🂡</span> Blackjack</button>
+        <button class="nav-button" data-game="roulette" aria-selected="false"><span>🎡</span> Rulet</button>
+        <button class="nav-button" data-game="poker" aria-selected="false"><span>🂱</span> Poker</button>
+      </nav>
+
+      <section class="table-wrap">
+        <div class="table-heading">
+          <div>
+            <p class="eyebrow" id="table-eyebrow">ŞANS MAKİNESİ</p>
+            <h2 id="table-title">Slot</h2>
+          </div>
+          <span class="table-tag">● SANAL OYUN</span>
+        </div>
+        <div id="game-area" class="game-area"></div>
+        <p id="message" class="message" role="status" aria-live="polite">Bahsini seç ve makaraları çevir.</p>
+      </section>
+
+      <aside class="notice">
+        <span aria-hidden="true">ⓘ</span>
+        <p>Bu uygulama yalnızca eğlence amaçlıdır. Jetonlar sanaldır; gerçek para, para yatırma veya ödeme yoktur.</p>
+      </aside>
+    </main>
+    <footer>ŞANS KULÜBÜ <span>·</span> ŞANSIN BOL OLSUN</footer>
+  </body>
+</html>

@@ -1,0 +1,190 @@
+:root {
+  color-scheme: dark;
+  --bg: #101812;
+  --surface: #18231b;
+  --surface-raised: #202d23;
+  --line: #314033;
+  --muted: #9baa9c;
+  --text: #f3f5e9;
+  --gold: #e6c779;
+  --green: #83b68d;
+  --red: #df8377;
+  font-family: "DM Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% -18%, #344b35 0, transparent 47%),
+    var(--bg);
+}
+
+button { font: inherit; }
+
+.topbar {
+  height: 82px;
+  padding: 0 max(24px, calc((100% - 1040px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff0d;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: .15em;
+  font-weight: 700;
+}
+
+.brand-mark { color: var(--gold); font-size: 29px; }
+.brand small { display: block; color: var(--muted); font: 10px "DM Mono", monospace; letter-spacing: .2em; margin-top: 3px; }
+
+.wallet {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 9px;
+  align-items: center;
+  padding: 9px 14px;
+  border: 1px solid #e6c77940;
+  border-radius: 9px;
+  background: #e6c7790c;
+}
+
+.wallet-label { grid-column: 1 / -1; color: var(--muted); font: 9px "DM Mono", monospace; letter-spacing: .12em; }
+.wallet strong { color: var(--gold); font: 500 18px "DM Mono", monospace; }
+.wallet-unit { color: var(--muted); font: 9px "DM Mono", monospace; }
+
+main { width: min(760px, calc(100% - 36px)); margin: 0 auto; }
+.intro { padding: 46px 0 25px; text-align: center; }
+.eyebrow { margin: 0 0 10px; color: var(--gold); font: 10px "DM Mono", monospace; letter-spacing: .18em; }
+.status-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; background: var(--green); border-radius: 50%; box-shadow: 0 0 10px #83b68d90; }
+h1 { margin: 0; font: 600 clamp(38px, 8vw, 58px) "Playfair Display", Georgia, serif; letter-spacing: -.04em; }
+h1 span { color: var(--gold); font-style: italic; }
+.intro-copy { margin: 11px 0 0; color: var(--muted); font-size: 14px; }
+
+.game-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+  background: #141d16;
+}
+
+.nav-button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 12px 8px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .18s ease;
+}
+
+.nav-button span { margin-right: 5px; font-size: 16px; }
+.nav-button:hover { color: var(--text); background: #ffffff08; }
+.nav-button.active { color: var(--gold); border-color: #e6c77935; background: #e6c77912; }
+
+.table-wrap {
+  padding: 25px 30px 19px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(145deg, #1a251c, #151e17);
+  box-shadow: 0 22px 65px #00000024;
+}
+
+.table-heading { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid #ffffff10; }
+.table-heading .eyebrow { margin-bottom: 3px; font-size: 9px; }
+h2 { margin: 0; font: 600 26px "Playfair Display", Georgia, serif; }
+.table-tag { padding: 6px 9px; color: var(--green); border: 1px solid #83b68d35; border-radius: 20px; font: 9px "DM Mono", monospace; letter-spacing: .08em; }
+.game-area { min-height: 255px; padding: 23px 0 15px; }
+.message { min-height: 42px; margin: 0; padding: 12px 14px; color: var(--muted); border-radius: 7px; background: #ffffff07; font-size: 13px; text-align: center; }
+.message.win { color: var(--green); background: #83b68d12; }
+.message.loss { color: var(--red); background: #df837712; }
+.notice { display: flex; gap: 10px; align-items: flex-start; margin: 18px 2px 0; color: var(--muted); }
+.notice > span { color: var(--gold); font-size: 15px; }
+.notice p { margin: 0; font-size: 11px; line-height: 1.55; }
+footer { padding: 36px 12px 24px; color: #647367; text-align: center; font: 9px "DM Mono", monospace; letter-spacing: .16em; }
+footer span { color: var(--gold); }
+
+.control-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
+.control-label { color: var(--muted); font: 10px "DM Mono", monospace; letter-spacing: .08em; }
+.chip, .choice, .action {
+  min-height: 38px;
+  padding: 8px 14px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #ffffff08;
+  cursor: pointer;
+  transition: .15s ease;
+}
+.chip:hover, .choice:hover, .action:hover:not(:disabled) { border-color: #e6c77985; }
+.chip.selected, .choice.selected { color: var(--gold); border-color: var(--gold); background: #e6c77916; }
+.action { min-width: 112px; color: #1b2117; border-color: var(--gold); background: var(--gold); font-weight: 700; }
+.action:hover:not(:disabled) { background: #f0d894; }
+.action.secondary { color: var(--text); border-color: var(--line); background: #ffffff08; }
+.action:disabled, .chip:disabled, .choice:disabled { opacity: .42; cursor: not-allowed; }
+.helper { margin: 10px 0 0; color: var(--muted); text-align: center; font-size: 11px; }
+
+.reels { display: flex; justify-content: center; gap: 10px; padding: 16px 0 6px; }
+.reel { display: grid; place-items: center; width: 86px; height: 85px; border: 1px solid #e6c7796b; border-radius: 12px; background: linear-gradient(145deg, #28382a, #172119); box-shadow: inset 0 0 20px #0003, 0 5px 15px #0002; font-size: 44px; }
+.reel.spinning { animation: bounce .22s ease-in-out infinite alternate; }
+@keyframes bounce { to { transform: translateY(-4px); } }
+
+.hands { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hand-box { min-height: 117px; padding: 12px; border: 1px solid #ffffff12; border-radius: 9px; background: #ffffff06; }
+.hand-title { display: flex; justify-content: space-between; margin-bottom: 9px; color: var(--muted); font: 10px "DM Mono", monospace; letter-spacing: .08em; }
+.cards { display: flex; flex-wrap: wrap; gap: 6px; }
+.playing-card { display: grid; place-items: center; width: 48px; height: 66px; color: #1c261d; border-radius: 5px; background: #f4f0e5; box-shadow: 0 3px 8px #0003; font: 600 15px "DM Mono", monospace; }
+.playing-card.red { color: #bd4d46; }
+.playing-card.back { color: var(--gold); background: repeating-linear-gradient(45deg, #435e46, #435e46 4px, #314733 4px, #314733 8px); border: 2px solid #e6c7797a; }
+.playing-card.selectable { cursor: pointer; transition: transform .14s, outline .14s; }
+.playing-card.selectable:hover { transform: translateY(-3px); }
+.playing-card.discard { outline: 2px solid var(--red); transform: translateY(-5px); }
+.empty-hand { padding: 17px 0; color: #647367; font-size: 12px; }
+.roulette-result { display: grid; justify-items: center; gap: 8px; padding: 9px 0; }
+.roulette-number { display: grid; place-items: center; width: 92px; height: 92px; border: 4px solid #ffffff20; border-radius: 50%; background: #bd5049; box-shadow: 0 0 0 7px #ffffff08, 0 8px 20px #0004; font: 500 34px "DM Mono", monospace; }
+.roulette-number.black { background: #222822; }
+.roulette-number.green { background: #478956; }
+.roulette-caption { color: var(--muted); font-size: 12px; }
+.choices { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; }
+.choice { padding: 8px 11px; font-size: 12px; }
+.choice.red { border-color: #df837744; }
+.choice.black { border-color: #a7b3a744; }
+.choice.green { border-color: #83b68d55; }
+
+@media (max-width: 560px) {
+  .topbar { height: 72px; padding: 0 18px; }
+  .brand { font-size: 11px; }
+  .wallet { padding: 7px 10px; }
+  .wallet strong { font-size: 15px; }
+  main { width: min(100% - 24px, 500px); }
+  .intro { padding-top: 36px; }
+  .nav-button { padding: 11px 4px; font-size: 11px; }
+  .nav-button span { display: block; margin: 0 0 4px; }
+  .table-wrap { padding: 20px 15px 15px; }
+  .table-tag { font-size: 8px; }
+  .hands { gap: 8px; }
+  .hand-box { padding: 9px 7px; }
+  .playing-card { width: 39px; height: 57px; font-size: 13px; }
+  .reel { width: 73px; height: 74px; font-size: 37px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
